@@ -49,8 +49,10 @@
     
     from {
         color: rgba(250,250,250,0);
+        scale: 1.1;
     } to {
         color: inherit;
+        scale: 1;
     }
 }
 
@@ -168,7 +170,7 @@ ul {
         animation-timing-function: linear;
         animation-fill-mode: backwards;
         animation-delay: calc(.1s * sibling-index());
-        transition: color 1s linear;
+        transition: color 1s linear, scale 1s linear;
     }
     &[data-percent="0"] {
         opacity: .6;
