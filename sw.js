@@ -4,7 +4,7 @@ const CACHE_NAME = 'elit-cache';
 const PRECACHE_ASSETS = [
     'index.html?20251202',
     'style.css?20261201',
-    'app.js?20260226',
+    'app.js?20261127',
     'manifest.json'
 ]
 

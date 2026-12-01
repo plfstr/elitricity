@@ -9,14 +9,11 @@ if (window.trustedTypes && trustedTypes.createPolicy) {
 // Set meta theme color to match intensity background...
 const domMetacolor = document.querySelector('meta[name="theme-color"]');
 const dynamicthemecolor = window.matchMedia('not (forced-colors: active), not (monochrome)').matches;
+function getBackground() {
+    domMetacolor.content = document.body.computedStyleMap?.().get("--col-background") ?? getComputedStyle(document.body).getPropertyValue("--col-background");
+}
 if (domMetacolor && dynamicthemecolor) {
-    document.body.addEventListener("transitionend", () => {
-      try {
-        domMetacolor.content = getComputedStyle(document.body).getPropertyValue("--col-background");
-      } catch (err) {
-        domMetacolor.content = "none";
-      }
-    })
+    document.body.addEventListener("transitionend", getBackground)
 }
 
 let output = document.querySelector("#output");
@@ -39,7 +36,11 @@ export class GridSources extends LitElement {
     this.griddata = null;
     this.message = '';
     this.expired = false;
-    this.addEventListener('refreshnow', (e) => e.detail.refresh ? this.fetchdata() : false);
+    this.addEventListener('refreshnow', (e) => e.detail.refresh ? this.fetchfocused() : false);
+    window.addEventListener('focus', ev => {
+        this.expired = this.fetchexpired();
+    });
+    window.setInterval(() => this.fetchfocused(), timevalid / 6);
     window.addEventListener("offline", (event) => {
       this.message = 'Currently offline. Displaying cached data.'
     });
@@ -49,13 +50,6 @@ export class GridSources extends LitElement {
     super.connectedCallback();
     this.fetchdata();
     this.fetchintensity();
-    window.addEventListener('focus', ev => {
-      if (this.fetchexpired()) {
-        console.error('Data has expired!');
-        this.expired = true;
-      }
-    });
-    window.setInterval(() => this.fetchfocused(), timevalid / 6);
   }
 
   fetchdata = async () => {
@@ -177,14 +171,6 @@ export class GridInfo extends LitElement {
   constructor() {
     super();
   }
-
-  _toggleLabel() {
-    if (navigator.onLine) {
-      return "Updated";
-    } else {
-      return "Cached";
-    }
-  }
   
   _dateLocale(date) {
     let options = { month: "2-digit", year: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
@@ -197,7 +183,7 @@ export class GridInfo extends LitElement {
 
   render() {
     return html`${this.from ? html`
-      <p class="lowlight">(${this._toggleLabel()} <time datetime="${this.from}">${this._dateLocale(this.from)}</time>) <button ?hidden=${!this.dataexpired} @click=${this._refresh}>Update Data!</button></p>
+      <p class="lowlight">(Updated <time datetime="${this.from}">${this._dateLocale(this.from)}</time>) <button ?hidden=${!this.dataexpired} @click=${this._refresh}>Update Data!</button></p>
       ` : null
     }`
   }
