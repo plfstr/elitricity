@@ -3,8 +3,8 @@ const CACHE_NAME = 'elit-cache';
 // Assets to precache here:
 const PRECACHE_ASSETS = [
     'index.html?20251202',
-    'style.css?20261201',
-    'app.js?20261127',
+    'style.css?20261216',
+    'app.js?20261216',
     'manifest.json'
 ]
 
