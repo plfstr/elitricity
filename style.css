@@ -69,6 +69,10 @@ html {
   margin: 0.5rem;
 }
 
+:where(grid-sources, grid-list, grid-info):defined {
+    display: block;
+}
+
 body {
     @supports (background-color: if(else: red)) {
         --carbon: attr(data-carbon);
@@ -132,6 +136,7 @@ a {
   margin: -1.125em auto;
   border-top: .1875rem double var(--col-lowlight);
   border-bottom: .1875rem double var(--col-lowlight);
+  padding-block: 1rem;
 }
 
 .invert{
