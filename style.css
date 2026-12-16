@@ -136,6 +136,7 @@ a {
   margin: -1.125em auto;
   border-top: .1875rem double var(--col-lowlight);
   border-bottom: .1875rem double var(--col-lowlight);
+  padding-block: 1rem;
 }
 
 .invert{
