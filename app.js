@@ -105,9 +105,9 @@ export class GridSources extends LitElement {
 
   render() {
     return html`
-      <p role="status">${this.message}</p>
       <grid-list .generation=${this?.griddata?.generationmix}></grid-list>
       <grid-info from=${this?.griddata?.from} ?dataexpired=${this.expired}></grid-info>
+      <p role="status">${this.message}</p>
     `
   }
 
