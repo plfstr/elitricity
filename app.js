@@ -2,7 +2,13 @@ import { LitElement, html, render, css } from './vendor/lit-core.min.js';
 
 if (window.trustedTypes && trustedTypes.createPolicy) {
     trustedTypes.createPolicy('default', {
-      createScriptURL: string => encodeURI(string)
+      createScriptURL(input) {
+        const url = new URL(input, location.href);
+        if (url.origin === location.origin) {
+          return url.href;
+        }
+        throw new TypeError(`Blocked script URL: ${input}`);
+      }
     });
 }
 
